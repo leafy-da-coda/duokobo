@@ -34,6 +34,7 @@ button{box-shadow:0 4px 0 #eee}
 #loc{color:#eee}
 }
 #pet #bird{pointer-events:visiblePainted;cursor:grab;touch-action:none}
+#pet #face{overflow:visible}
 </style>
 </head>
 <body>
@@ -47,9 +48,9 @@ button{box-shadow:0 4px 0 #eee}
 <path id="patch" d="M62 84 Q80 76 96 81 Q90 98 76 96 Q64 94 62 84 Z" fill="#888" stroke="none"/>
 <g id="l1"><path d="M54 108 L54 132 Q54 141 64 141 Q73 141 72 134 L70 126 L70 108 Q62 100 54 108 Z" fill="#fff" stroke="none"/><path d="M54 123 L54 132 Q54 141 64 141 Q73 141 72 134 L70 123" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round"/></g>
 <g id="l2"><path d="M114 108 L114 132 Q114 141 124 141 Q133 141 132 134 L130 126 L130 108 Q122 100 114 108 Z" fill="#fff" stroke="none"/><path d="M114 123 L114 132 Q114 141 124 141 Q133 141 132 134 L130 123" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round"/></g>
-<g id="head"><path d="M104 62 L106 22 Q108 18 112 21 L132 36 Q142 33 152 36 L172 21 Q176 18 178 22 L180 62 C190 92 170 108 142 108 C114 108 94 92 104 62 Z" fill="#fff" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M107 56 L108 23 L130 37 Q128 56 107 56 Z M154 37 L176 23 L178 56 Q160 56 154 37 Z" fill="#888" stroke="none"/>
-<g id="mug"><g stroke="none"><ellipse cx="128" cy="72" rx="7" ry="10" fill="#222"/><ellipse cx="160" cy="72" rx="7" ry="10" fill="#222"/><circle cx="131" cy="68" r="3" fill="#fff"/><circle cx="163" cy="68" r="3" fill="#fff"/><ellipse cx="114" cy="86" rx="7" ry="4" fill="#ccc"/><ellipse cx="174" cy="86" rx="7" ry="4" fill="#ccc"/><path d="M140 82 H148 L144 87 Z" fill="#222"/></g>
+<g id="head"><path d="M104 62 C105 48 116 38 132 36 Q142 33 152 36 C168 38 178 48 180 62 C190 92 170 108 142 108 C114 108 94 92 104 62 Z" fill="#fff" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+
+<g id="earL"><path d="M106 60 L106 22 Q108 18 112 21 L135 38 L122 54 Z" fill="#fff" stroke="none"/><path d="M110 50 L110 27 L128 40 Q122 50 110 50 Z" fill="#888" stroke="none"/><path d="M105 57 L106 22 Q108 18 112 21 L134 37" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="earR"><path d="M178 60 L178 22 Q176 18 172 21 L149 38 L162 54 Z" fill="#fff" stroke="none"/><path d="M174 50 L174 27 L156 40 Q162 50 174 50 Z" fill="#888" stroke="none"/><path d="M179 57 L178 22 Q176 18 172 21 L150 37" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="mug"><g stroke="none"><ellipse cx="128" cy="72" rx="7" ry="10" fill="#222"/><ellipse cx="160" cy="72" rx="7" ry="10" fill="#222"/><circle cx="131" cy="68" r="3" fill="#fff"/><circle cx="163" cy="68" r="3" fill="#fff"/><ellipse cx="114" cy="86" rx="7" ry="4" fill="#ccc"/><ellipse cx="174" cy="86" rx="7" ry="4" fill="#ccc"/><path d="M140 82 H148 L144 87 Z" fill="#222"/></g>
 <path d="M144 87 Q141 94 135 90 M144 87 Q147 94 153 90" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
 </g></g>
 </g>
@@ -57,9 +58,9 @@ button{box-shadow:0 4px 0 #eee}
 <path id="sittail" d="M125 134 C165 140 176 122 162 104" fill="none" stroke="#666" stroke-width="13" stroke-linecap="round"/>
 <path d="M72 141 C58 118 66 92 80 82 H120 C134 92 142 118 128 141 Z" fill="#fff" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
 <path d="M90 141 V116 M110 141 V116" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
-<g id="sithead"><path d="M58 44 L60 8 Q62 3 67 7 L84 19 Q100 15 116 19 L133 7 Q138 3 140 8 L142 44 C156 80 134 94 100 94 C66 94 44 80 58 44 Z" fill="#fff" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M61 38 L62 9 L82 20 Q80 38 61 38 Z M118 20 L138 9 L139 38 Q120 38 118 20 Z" fill="#888" stroke="none"/>
-<g id="sitmug"><g id="eye" stroke="none"><ellipse cx="84" cy="52" rx="7" ry="10" fill="#222"/><ellipse cx="116" cy="52" rx="7" ry="10" fill="#222"/><circle cx="87" cy="48" r="3" fill="#fff"/><circle cx="119" cy="48" r="3" fill="#fff"/></g>
+<g id="sithead"><path d="M58 44 C60 30 70 21 84 19 Q100 15 116 19 C130 21 140 30 142 44 C156 80 134 94 100 94 C66 94 44 80 58 44 Z" fill="#fff" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+
+<g id="sitearL"><path d="M60 46 L60 8 Q62 3 67 7 L88 21 L74 38 Z" fill="#fff" stroke="none"/><path d="M64 34 L64 13 L80 24 Q74 34 64 34 Z" fill="#888" stroke="none"/><path d="M59 42 L60 8 Q62 3 67 7 L86 20" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="sitearR"><path d="M140 46 L140 8 Q138 3 133 7 L112 21 L126 38 Z" fill="#fff" stroke="none"/><path d="M136 34 L136 13 L120 24 Q126 34 136 34 Z" fill="#888" stroke="none"/><path d="M141 42 L140 8 Q138 3 133 7 L114 20" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="sitmug"><g id="eye" stroke="none"><ellipse cx="84" cy="52" rx="7" ry="10" fill="#222"/><ellipse cx="116" cy="52" rx="7" ry="10" fill="#222"/><circle cx="87" cy="48" r="3" fill="#fff"/><circle cx="119" cy="48" r="3" fill="#fff"/></g>
 <path id="lid" d="M77 52 H91 M109 52 H123" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" visibility="hidden"/>
 <g stroke="none"><ellipse cx="70" cy="66" rx="7" ry="4" fill="#ccc"/><ellipse cx="130" cy="66" rx="7" ry="4" fill="#ccc"/><path d="M96 62 H104 L100 67 Z" fill="#222"/></g>
 <path d="M100 67 Q97 74 91 70 M100 67 Q103 74 109 70" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/></g></g>
@@ -229,11 +230,27 @@ function leap(tx, ty, lift) {
   pose(false);
 }
 function drop() { mode = "fall"; perch = null; vx = 0; vy = 0; pose(false); }
+var EINK = /Kobo/i.test(navigator.userAgent) || /[?&]eink=1/.test(location.search), still = false;
+function flash() {
+  var d = document.createElement("div");
+  d.id = "flash";
+  d.setAttribute("style", "position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;pointer-events:none;background:#000");
+  document.body.appendChild(d);
+  setTimeout(function () { d.style.background = "#fff"; }, 250);
+  setTimeout(function () { document.body.removeChild(d); }, 500);
+}
+function resting() {
+  if (!EINK || (mode !== "walk" && mode !== "sit") || ticks < 1.5) { still = false; return false; }
+  if (mode === "sit" && (!perch || !onScreen(perch) || Math.abs(spot().y - py) > 3)) { return false; }
+  if (!still) { still = true; flash(); }
+  return ticks < 20;
+}
 function walk() {
   var now = Date.now(), dt = Math.min((now - last) / 1000, 0.05), list, at;
   var max = Math.max(0, document.documentElement.clientWidth - el("pet").offsetWidth);
   last = now;
   ticks += dt;
+  if (resting()) { setTimeout(walk, 200); return; }
   if (perch && !onScreen(perch)) {
     if (mode === "sit") { drop(); } else { perch = null; }
   }
@@ -290,12 +307,57 @@ function walk() {
   }
   limbs(dt);
   lean(dt);
+  if (mode === "held") { dangle(dt); }
   el("pet").style.left = px + "px";
   el("pet").style.bottom = py + "px";
   el("flip").setAttribute("transform", dir === 1 ? "" : "translate(200 0) scale(-1 1)");
   setTimeout(walk, 30);
 }
 var phase = 0, crouch = 0, cv = 0, speed = 0, lag = 0, lagv = 0, oldy = 0;
+function chain(id, x, y, rest) {
+  var c = {id: id, x: x, y: y, rest: rest, a: rest.slice(), v: [0, 0, 0, 0, 0, 0], pts: []};
+  return c;
+}
+var tailW = chain("tail", 56, 104, [185, 192, 215, 242, 266, 288]);
+var tailS = chain("sittail", 125, 134, [10, 2, -18, -48, -80, -112]);
+var ears = {a: 0, v: 0, x: 0, y: 0, vx: 0, vy: 0};
+function bend(c, dt) {
+  var time = Date.now() / 1000, rot = mode === "held" && grip ? grip.rot : tilt, loose = mode !== "walk" && mode !== "sit" && mode !== "ready";
+  var i, want, diff, x = c.x, y = c.y, d, r;
+  c.pts = [[x, y]];
+  for (i = 0; i < 6; i++) {
+    want = c.rest[i] + Math.sin(time * 2.6 - i * 0.8) * 9;
+    if (loose) {
+      diff = ((90 - rot * dir - want) % 360 + 540) % 360 - 180;
+      if (mode === "held" && grip && grip.part === "tail" && i < grip.seg) { diff = ((-90 - rot * dir - want) % 360 + 540) % 360 - 180; }
+      want += diff * (mode === "held" ? 0.75 : 0.3 + i * 0.05);
+    }
+    diff = ((want - c.a[i]) % 360 + 540) % 360 - 180;
+    c.v[i] += (diff * (130 - i * 16) - c.v[i] * 8) * dt;
+    c.a[i] += c.v[i] * dt;
+    r = c.a[i] * Math.PI / 180;
+    x += 13 * Math.cos(r); y += 13 * Math.sin(r);
+    c.pts.push([x, y]);
+  }
+  d = "M" + c.x + " " + c.y;
+  for (i = 1; i < 6; i++) {
+    d += " Q" + c.pts[i][0].toFixed(1) + " " + c.pts[i][1].toFixed(1) + " " + ((c.pts[i][0] + c.pts[i + 1][0]) / 2).toFixed(1) + " " + ((c.pts[i][1] + c.pts[i + 1][1]) / 2).toFixed(1);
+  }
+  el(c.id).setAttribute("d", d + " L" + x.toFixed(1) + " " + y.toFixed(1));
+}
+function chains(dt) {
+  var vxNow, vyNow, kick;
+  bend(tailW, dt); bend(tailS, dt);
+  if (!dt) { return; }
+  vxNow = (px - ears.x) / dt; vyNow = (py - ears.y) / dt;
+  kick = clamp((vyNow - ears.vy) * 0.3 + (vxNow - ears.vx) * 0.15 * dir, 160);
+  ears.x = px; ears.y = py; ears.vx = vxNow; ears.vy = vyNow;
+  if (Math.random() < dt / 4) { kick += 220; }
+  ears.v += kick + (-ears.a * 160 - ears.v * 7) * dt;
+  ears.a = clamp(ears.a + ears.v * dt, 24);
+  turn("earL", -ears.a, 118, 46); turn("earR", ears.a * 0.7, 166, 46);
+  turn("sitearL", -ears.a, 72, 30); turn("sitearR", ears.a * 0.7, 128, 30);
+}
 function limbs(dt) {
   var time = Date.now() / 1000, sway = Math.sin(time * 2.2) * 7, i, a, air = mode === "jump" || mode === "down" || mode === "fall" || mode === "thrown" || mode === "held";
   var hips = [[62, 110], [122, 110], [80, 110], [108, 110]], offset = [0, Math.PI / 2, Math.PI, Math.PI * 1.5];
@@ -310,8 +372,7 @@ function limbs(dt) {
     a = mode === "walk" ? Math.sin(phase + offset[i]) * 22 * Math.min(1, Math.abs(speed) / 30) : air ? (i % 2 ? -38 : 38) : 0;
     el("l" + (i + 1)).setAttribute("transform", "rotate(" + a.toFixed(1) + " " + hips[i][0] + " " + hips[i][1] + ")");
   }
-  el("tail").setAttribute("d", "M56 104 C26 " + (94 + sway / 2) + " " + (18 + sway) + " 80 " + (30 + sway * 1.6) + " " + (52 + lag).toFixed(1));
-  el("sittail").setAttribute("d", "M125 134 C165 140 176 122 " + (162 + sway * 1.4).toFixed(1) + " " + (104 + Math.abs(sway) / 2).toFixed(1));
+  chains(dt);
     el("face").style.transformOrigin = "50% 93%";
   el("face").style.transform = "scale(" + (1 + crouch * 0.15) + "," + (1 - crouch * 0.2 + (mode === "sit" ? Math.sin(time * 2) * 0.012 : 0)) + ")";
 }
@@ -382,32 +443,89 @@ function remember() {
   return "Mrrp.";
 }
 var grip = null;
+var COM = {x: 104, y: 98};
+var JOINTS = {l1: [62, 110, 75], l2: [122, 110, 75], l3: [80, 110, 75], l4: [108, 110, 75], head: [130, 100, 25], tail: [56, 104, 60]};
 function point(e) { return e.touches ? e.touches[0] : e; }
+function clamp(v, m) { return Math.max(-m, Math.min(m, v)); }
+function partOf(node) {
+  while (node && node.id !== "bird") {
+    if (JOINTS[node.id]) { return node.id; }
+    node = node.parentNode;
+  }
+  return "torso";
+}
 function grab(e) {
-  var q = point(e);
+  var q = point(e), r = el("face").getBoundingClientRect(), k = el("face").clientWidth / 200 || 0.64;
+  var x = (q.clientX - r.left) / k, y = (q.clientY - r.top) / k, part = partOf(e.target), ax, ay, id;
   e.preventDefault();
-  grip = {dx: q.clientX - px, dy: q.clientY + py, x: q.clientX, y: q.clientY, at: Date.now(), vx: 0, vy: 0, far: 0};
-  mode = "held"; perch = null; vx = 0; vy = 0; pose(false);
+  if (dir === -1) { x = 200 - x; }
+  if (mode === "sit") { part = y < 90 ? "head" : "torso"; x = part === "head" ? 145 : 90; y = part === "head" ? 50 : 95; }
+  ax = dir * (COM.x - x) * k; ay = (COM.y - y) * k;
+  grip = {part: part, x: x, y: y, k: k, cx: q.clientX, cy: q.clientY, oldx: q.clientX, oldy: q.clientY,
+    vx: 0, vy: 0, far: 0, len: Math.max(30, Math.sqrt(ax * ax + ay * ay)), phi: Math.atan2(ax, ay), spin: 0, rot: 0, limbs: {}};
+  grip.phi0 = grip.phi;
+  grip.seg = 6;
+  if (part === "tail") {
+    tailW.pts.forEach(function (pt, i) {
+      var best = tailW.pts[grip.seg];
+      if (Math.abs(pt[0] - x) + Math.abs(pt[1] - y) < Math.abs(best[0] - x) + Math.abs(best[1] - y)) { grip.seg = i; }
+    });
+  }
+  for (id in JOINTS) { grip.limbs[id] = {a: 0, v: 0}; }
+  clearTimeout(timer);
+  mode = "held"; perch = null; vx = 0; vy = 0; pose(false); hold2();
+}
+function hold2() {
+  var sx = dir === 1 ? grip.x : 200 - grip.x;
+  px = grip.cx - sx * grip.k;
+  py = window.innerHeight - grip.cy - (150 - grip.y) * grip.k;
 }
 function drag(e) {
   if (!grip) { return; }
-  var q = point(e), now = Date.now(), dt = Math.max(now - grip.at, 16) / 1000;
+  var q = point(e);
   e.preventDefault();
-  grip.vx = (q.clientX - grip.x) / dt;
-  grip.vy = (grip.y - q.clientY) / dt;
-  grip.far += Math.abs(q.clientX - grip.x) + Math.abs(q.clientY - grip.y);
-  grip.x = q.clientX; grip.y = q.clientY; grip.at = now;
-  px = q.clientX - grip.dx;
-  py = Math.max(0, grip.dy - q.clientY);
+  grip.far += Math.abs(q.clientX - grip.cx) + Math.abs(q.clientY - grip.cy);
+  grip.cx = q.clientX; grip.cy = q.clientY;
+  hold2();
+}
+function dangle(dt) {
+  if (!grip || !dt) { return; }
+  var nvx = (grip.cx - grip.oldx) / dt, nvy = (grip.oldy - grip.cy) / dt, ax, ay, i, id, j, m, want;
+  nvx = grip.vx + (nvx - grip.vx) * 0.4; nvy = grip.vy + (nvy - grip.vy) * 0.4;
+  ax = clamp((nvx - grip.vx) / dt, 6000); ay = clamp((nvy - grip.vy) / dt, 6000);
+  grip.vx = nvx; grip.vy = nvy; grip.oldx = grip.cx; grip.oldy = grip.cy;
+  for (i = 0; i < 4; i++) {
+    grip.spin += (-((G + ay) * Math.sin(grip.phi) + ax * Math.cos(grip.phi)) / grip.len - grip.spin * 2.2) * dt / 4;
+    grip.spin = clamp(grip.spin, 14);
+    grip.phi += grip.spin * dt / 4;
+  }
+  grip.rot = -(grip.phi - grip.phi0) * 180 / Math.PI * dir;
+  grip.rot = ((grip.rot + 180) % 360 + 360) % 360 - 180;
+  el("bird").setAttribute("transform", "rotate(" + grip.rot.toFixed(1) + " " + grip.x.toFixed(1) + " " + grip.y.toFixed(1) + ")" + (grip.part === "tail" ? " translate(" + (grip.x - tailW.pts[grip.seg][0]).toFixed(1) + " " + (grip.y - tailW.pts[grip.seg][1]).toFixed(1) + ")" : ""));
+  el("walkp").setAttribute("transform", "");
+  el("face").style.transform = "";
+  for (id in JOINTS) {
+    j = JOINTS[id]; m = grip.limbs[id];
+    want = id === grip.part ? 0 : clamp(-grip.rot, j[2]);
+    m.v += ((want - m.a) * 90 - m.v * 6 + (id === grip.part ? 0 : grip.spin * dir * 60)) * dt;
+    m.a = id === grip.part ? 0 : clamp(m.a + m.v * dt, j[2]);
+    if (id !== "tail") { turn(id, m.a, j[0], j[1]); }
+  }
 }
 function release() {
   if (!grip) { return; }
-  var still = Date.now() - grip.at > 120;
-  vx = still ? 0 : Math.max(-900, Math.min(900, grip.vx));
-  vy = still ? 0 : Math.max(-900, Math.min(900, grip.vy));
+  var g = grip, comx = g.cx + g.len * Math.sin(g.phi), comy = g.cy + g.len * Math.cos(g.phi), speed2;
+  px = comx - (dir === 1 ? COM.x : 200 - COM.x) * g.k;
+  py = Math.max(0, window.innerHeight - comy - (150 - COM.y) * g.k);
+  vx = clamp(g.vx + g.spin * g.len * Math.cos(g.phi), 900);
+  vy = clamp(g.vy + g.spin * g.len * Math.sin(g.phi), 900);
+  speed2 = Math.abs(g.vx) + Math.abs(g.vy);
+  tilt = g.rot;
+  el("bird").removeAttribute("transform");
+  el("tail").removeAttribute("transform");
   mode = "thrown";
-  if (grip.far < 8) { pets += 1; say2(line("petted", pets > 5 ? "Purrrr." : "Mrrp?")); vy = 250; vx = 0; }
-  else if (Math.abs(vx) + Math.abs(vy) > 300) { tosses += 1; }
+  if (g.far < 8) { pets += 1; say2(line("petted", pets > 5 ? "Purrrr." : "Mrrp?")); vy = 250; vx = 0; }
+  else if (speed2 > 300) { tosses += 1; }
   else { drags += 1; }
   if (vx) { dir = vx < 0 ? -1 : 1; }
   grip = null;
@@ -494,7 +612,7 @@ el("loc").onclick = function () {
 };
 home();
 greet();
-blink(false);
+if (!EINK) { blink(false); }
 walk();
 think();
 setTimeout(chat, 3000);
