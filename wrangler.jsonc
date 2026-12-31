@@ -1,7 +1,0 @@
-{
-  // "name" must match your Worker's name in the Cloudflare dashboard
-  "name": "duokobo",
-  "main": "src/worker.js",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
-}
