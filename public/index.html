@@ -38,7 +38,7 @@ button{box-shadow:0 4px 0 #eee}
 </style>
 </head>
 <body>
-<header><h1>DuoKobo</h1><div>German, a little every day.</div><b id="streak"></b></header>
+<header><h1>DuoKobo</h1><div>A new language, a little every day.</div><b id="streak"></b></header>
 <div id="pet"><div id="bubble"></div><svg id="face" viewBox="0 0 200 150" role="img" aria-label="Gerald the cat"><g id="flip"><g id="bird">
 <g id="walkp">
 <path id="tail" d="M56 104 C26 104 18 80 30 52" fill="none" stroke="#666" stroke-width="13" stroke-linecap="round"/>
@@ -71,7 +71,7 @@ button{box-shadow:0 4px 0 #eee}
 <button id="loc"></button>
 
 <script>
-var U = [
+var DE = [
 ["Hello, I am", "sein means to be: ich bin (I am), du bist (you are), er or sie ist (he or she is).",
  ["c","I am Anna","Ich bin Anna","Ich bist Anna","Ich ist Anna"],["c","You are nice","Du bist nett","Du bin nett","Du ist nett"],["o","He is here","Er ist hier"],["t","I am tired","Ich bin müde"],["t","She is new","Sie ist neu"]],
 ["der, die, das", "Every noun has a gender: der (masculine), die (feminine), das (neuter). Learn it with the word. Nouns take a capital.",
@@ -89,6 +89,42 @@ var U = [
 ["The past", "For spoken past, use haben plus a ge- form at the end. Movement verbs such as gehen use sein.",
  ["c","I played","Ich habe gespielt","Ich habe spielen","Ich bin gespielt"],["o","I have learned German","Ich habe Deutsch gelernt"],["o","He has gone home","Er ist nach Hause gegangen"],["t","We have worked","Wir haben gearbeitet"]]
 ];
+var ES = [
+["Hello, I am", "ser describes who or what you are: soy (I am), eres (you are), es (he, she is).",
+ ["c","I am Ana","Soy Ana","Eres Ana","Es Ana"],["c","You are tall","Eres alto","Soy alto","Es alto"],["o","He is my friend","Él es mi amigo"],["t","I am a student","Soy estudiante"]],
+["el and la", "Nouns are masculine (el, un) or feminine (la, una). Most -o words are masculine and most -a words feminine.",
+ ["c","the book","el libro","la libro","los libro"],["c","the house","la casa","el casa","las casa"],["t","a dog","un perro"],["t","the table","la mesa"]],
+["I have", "tener means to have: tengo (I have), tienes (you have), tiene (he, she has).",
+ ["c","I have a cat","Tengo un gato","Tienes un gato","Tiene un gato"],["o","You have a sister","Tienes una hermana"],["t","She has a house","Ella tiene una casa"]],
+["Everyday verbs", "For -ar verbs: -o, -as, -a, -amos. The ending often makes the pronoun unnecessary.",
+ ["c","We speak Spanish","Hablamos español","Hablan español","Habla español"],["o","I work today","Trabajo hoy"],["t","You study a lot","Estudias mucho"]],
+["Where and how", "estar is for places and passing states: estoy, estás, está. Put no before the verb to say not.",
+ ["c","I am tired","Estoy cansado","Soy cansado","Está cansado"],["o","Where is the station","Dónde está la estación"],["t","I am not here","No estoy aquí"]]
+];
+var FR = [
+["Hello, I am", "être means to be: je suis (I am), tu es (you are), il or elle est (he, she is).",
+ ["c","I am Marie","Je suis Marie","Je es Marie","Je est Marie"],["c","You are kind","Tu es gentil","Tu suis gentil","Tu est gentil"],["o","He is here","Il est ici"],["t","She is new","Elle est nouvelle"]],
+["le and la", "Nouns are masculine (le, un) or feminine (la, une). Before a vowel, le and la become l’.",
+ ["c","the book","le livre","la livre","les livre"],["c","the house","la maison","le maison","les maison"],["t","a dog","un chien"],["t","the friend","l’ami"]],
+["I have", "avoir means to have: j’ai (I have), tu as (you have), il or elle a (he, she has).",
+ ["c","I have a cat","J’ai un chat","J’ai une chat","Je suis un chat"],["o","You have a sister","Tu as une sœur"],["t","She has a house","Elle a une maison"]],
+["Everyday verbs", "For -er verbs: je -e, tu -es, il -e, nous -ons.",
+ ["c","We speak French","Nous parlons français","Nous parle français","Nous parlez français"],["o","I work today","Je travaille aujourd’hui"],["t","You study a lot","Tu étudies beaucoup"]],
+["Saying no", "Wrap the verb in ne ... pas. Before a vowel, ne becomes n’.",
+ ["c","I am not tired","Je ne suis pas fatigué","Je suis ne pas fatigué","Je pas suis fatigué"],["o","He is not here","Il n’est pas ici"],["t","I do not know","Je ne sais pas"]]
+];
+var NAMES = {de: "German", es: "Spanish", fr: "French"};
+var lang, U = [];
+function key(k) { return lang === "de" ? k : k + "-" + lang; }
+function use(code) { lang = code; U = {de: DE, es: ES, fr: FR}[code]; }
+function choose() {
+  clear();
+  el("streak").textContent = "Streak: " + streak() + " · XP: " + Number(load("xp") || 0);
+  say("Which language do you want to learn?");
+  Object.keys(NAMES).forEach(function (code) {
+    button(NAMES[code], function () { save("lang", code); use(code); say("Ready when you are."); home(); });
+  });
+}
 var mem = {};
 var total = 0;
 function load(k) { try { return localStorage.getItem(k) || mem[k]; } catch (e) { return mem[k]; } }
@@ -122,16 +158,16 @@ function blink(shut) {
 }
 function day() { var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
 function streak() { return day() - Number(load("last") || 0) <= 1 ? Number(load("streak") || 0) : 0; }
-function reviews() { try { return JSON.parse(load("rev") || "{}"); } catch (e) { return {}; } }
+function reviews() { try { return JSON.parse(load(key("rev")) || "{}"); } catch (e) { return {}; } }
 function add(tag, text) { var n = document.createElement(tag); n.textContent = text; el("stage").appendChild(n); return n; }
 function button(label, fn) { var b = add("button", label); b.onclick = fn; return b; }
 function clear() { el("stage").innerHTML = ""; }
 function mix(a) { return a.slice().sort(function () { return Math.random() - 0.5; }); }
 function norm(t) {
-  return t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[.?!,]/g, "").replace(/\s+/g, " ").trim();
+  return t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[áàâ]/g, "a").replace(/[éèêë]/g, "e").replace(/[íîï]/g, "i").replace(/[óô]/g, "o").replace(/[úùû]/g, "u").replace(/ñ/g, "n").replace(/ç/g, "c").replace(/œ/g, "oe").replace(/’/g, "'").replace(/[¿¡]/g, "").replace(/[.?!,]/g, "").replace(/\s+/g, " ").trim();
 }
 function home() {
-  var done = Number(load("unit") || 0), r = reviews(), due = [], k;
+  var done = Number(load(key("unit")) || 0), r = reviews(), due = [], k;
   for (k in r) { if (r[k][0] <= day()) { due.push(k); } }
   clear();
   el("streak").textContent = "Streak: " + streak() + " · XP: " + Number(load("xp") || 0);
@@ -141,6 +177,7 @@ function home() {
     b.className = i === done ? "unit now" : "unit";
     b.disabled = i > done;
   });
+  button("Change language", choose);
 }
 function intro(i) {
   clear();
@@ -162,14 +199,14 @@ function run(ids, unit) {
   var bar = add("progress", "");
   bar.max = total;
   bar.value = total - ids.length;
-  say((kind === "t" ? "Type in German: " : kind === "o" ? "Tap the words in order: " : "Choose the German: ") + q[1]);
+  say((kind === "t" ? "Type in " + NAMES[lang] + ": " : kind === "o" ? "Tap the words in order: " : "Choose the " + NAMES[lang] + ": ") + q[1]);
   function check(given) {
     var ok = norm(given) === norm(answer), r = reviews(), level;
     if (ok) { save("xp", Number(load("xp") || 0) + 10); }
     if (!ok) { r[id] = [day() + 1, 0]; }
     else if (!r[id]) { r[id] = [day() + 1, 1]; }
     else if (r[id][0] <= day()) { level = r[id][1] + 1; r[id] = [day() + [1, 3, 7, 21, 60][Math.min(level, 4)], level]; }
-    save("rev", JSON.stringify(r));
+    save(key("rev"), JSON.stringify(r));
     clear();
     mood(ok ? "happy" : "cross");
     if (brain.p) { say2(line(ok ? "right" : "wrong", "Mrrp.")); }
@@ -184,20 +221,20 @@ function run(ids, unit) {
     box.setAttribute("autocorrect", "off");
     button("Check", function () { if (box.value.trim()) { check(box.value); } });
   } else {
-    var picked = [], line = add("p", "…"), words = answer.split(" ");
+    var picked = [], built = add("p", "…"), words = answer.split(" ");
     mix(words).forEach(function (w) {
       var b = button(w, function () {
         b.disabled = true;
         picked.push(w);
-        line.textContent = picked.join(" ");
-        if (picked.length === words.length) { check(line.textContent); }
+        built.textContent = picked.join(" ");
+        if (picked.length === words.length) { check(built.textContent); }
       });
     });
   }
 }
 function finish(unit) {
   if (Number(load("last")) !== day()) { save("streak", streak() + 1); save("last", day()); }
-  if (unit >= 0) { save("unit", Math.max(Number(load("unit") || 0), unit + 1)); }
+  if (unit >= 0) { save(key("unit"), Math.max(Number(load(key("unit")) || 0), unit + 1)); }
   clear();
   mood("happy");
   say("Lesson complete! Streak: " + streak() + ". XP: " + Number(load("xp") || 0) + ".");
@@ -322,19 +359,33 @@ var tailW = chain("tail", 56, 104, [185, 192, 215, 242, 266, 288]);
 var tailS = chain("sittail", 125, 134, [10, 2, -18, -48, -80, -112]);
 var ears = {a: 0, v: 0, x: 0, y: 0, vx: 0, vy: 0};
 function bend(c, dt) {
-  var time = Date.now() / 1000, rot = mode === "held" && grip ? grip.rot : tilt, loose = mode !== "walk" && mode !== "sit" && mode !== "ready";
-  var i, want, diff, x = c.x, y = c.y, d, r;
+  var time = Date.now() / 1000, rot = mode === "held" && grip ? grip.rot : tilt;
+  var loose = mode === "held" ? 0.7 : mode === "walk" || mode === "sit" || mode === "ready" ? 0 : 0.35;
+  var steps = Math.max(1, Math.ceil(dt * 120)), h = dt / steps, i, n, want, goal, diff, rel, restRel, x = c.x, y = c.y, r;
+  c.weight = (c.weight || 0) + (loose - (c.weight || 0)) * Math.min(1, dt * 6);
+  c.hang = c.hang || [0, 0, 0, 0, 0, 0];
   c.pts = [[x, y]];
   for (i = 0; i < 6; i++) {
-    want = c.rest[i] + Math.sin(time * 2.6 - i * 0.8) * 9;
-    if (loose) {
-      diff = ((90 - rot * dir - want) % 360 + 540) % 360 - 180;
-      if (mode === "held" && grip && grip.part === "tail" && i < grip.seg) { diff = ((-90 - rot * dir - want) % 360 + 540) % 360 - 180; }
-      want += diff * (mode === "held" ? 0.75 : 0.3 + i * 0.05);
+    want = c.rest[i] + Math.sin(time * 2.6 - i * 0.6) * 6;
+    goal = mode === "held" && grip && grip.part === "tail" && i < grip.seg ? -90 - rot : 90 - rot;
+    diff = ((goal - c.rest[i]) % 360 + 540) % 360 - 180;
+    // stay on the same side as last frame, so the tail never flips across
+    if (diff - c.hang[i] > 180 && diff - 360 > -270) { diff -= 360; }
+    if (c.hang[i] - diff > 180 && diff + 360 < 270) { diff += 360; }
+    c.hang[i] = diff;
+    want += diff * c.weight;
+    for (n = 0; n < steps; n++) {
+      c.v[i] += ((want - c.a[i]) * (110 - i * 10) - c.v[i] * 15) * h;
+      c.a[i] += c.v[i] * h;
     }
-    diff = ((want - c.a[i]) % 360 + 540) % 360 - 180;
-    c.v[i] += (diff * (130 - i * 16) - c.v[i] * 8) * dt;
-    c.a[i] += c.v[i] * dt;
+    if (i) {
+      restRel = c.rest[i] - c.rest[i - 1];
+      rel = c.a[i] - c.a[i - 1];
+      if (Math.abs(rel - restRel) > 30) {
+        c.a[i] = c.a[i - 1] + restRel + clamp(rel - restRel, 30);
+        c.v[i] = c.v[i - 1];
+      }
+    }
     r = c.a[i] * Math.PI / 180;
     x += 13 * Math.cos(r); y += 13 * Math.sin(r);
     c.pts.push([x, y]);
@@ -560,7 +611,7 @@ function think() {
   save("brain", JSON.stringify(brain));
   setTimeout(think, WINDOW);
   x = new XMLHttpRequest();
-  x.open("GET", BRAIN + "?pets=" + pets + "&tosses=" + tosses + "&drags=" + drags + "&streak=" + streak() + "&unit=" + Number(load("unit") || 0) + "&last=" + encodeURIComponent(said20().join("|").slice(0, 500)));
+  x.open("GET", BRAIN + "?pets=" + pets + "&tosses=" + tosses + "&drags=" + drags + "&streak=" + streak() + "&unit=" + (lang ? Number(load(key("unit")) || 0) : 0) + "&last=" + encodeURIComponent(said20().join("|").slice(0, 500)));
   x.onload = function () {
     if (x.status !== 200) { return; }
     try { brain.p = JSON.parse(x.responseText); } catch (e) { return; }
@@ -569,7 +620,7 @@ function think() {
   x.send();
 }
 function chat() {
-  var lines = ["Mrrp. German?", "Der, die, das...", "I saw that.", "Pet me later. Verbs now."];
+  var lines = ["Mrrp. Practice?", "Words, please...", "I saw that.", "Pet me later. Verbs now."];
   if (tosses + pets > 0) { lines.push(remember()); }
   el("bubble").textContent = line("idle", lines[said++ % lines.length]);
   el("bubble").style.visibility = "visible";
@@ -580,7 +631,7 @@ function greet() {
   var last = Number(load("last") || 0);
   var city = load("city") || "your mystery town";
   if (last && day() - last > 1) {
-    say("You skipped a day. " + city + " misses your German.");
+    say("You skipped a day. " + city + " misses your practice.");
   } else {
     say("Ready when you are.");
   }
@@ -610,8 +661,8 @@ el("loc").onclick = function () {
   };
   x.send();
 };
-home();
-greet();
+lang = load("lang");
+if (NAMES[lang]) { use(lang); home(); greet(); } else { choose(); }
 if (!EINK) { blink(false); }
 walk();
 think();
